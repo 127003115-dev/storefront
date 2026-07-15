@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit — Desk &amp; Study Gear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="site-nav">
+    <p class="brand">
+      <span class="brand-mark">orbit<span>.</span></span>
+      <span class="brand-tag">DESK &amp; STUDY GEAR</span>
+    </p>
+    <button id="nav-wishlist-pill" class="nav-wishlist-pill" type="button" aria-label="View your wishlists">
+      <svg viewBox="0 0 24 24" class="heart-icon" aria-hidden="true">
+        <path fill="currentColor" d="M12 21s-6.716-4.35-9.428-8.06C.86 10.42 1.2 7.02 3.76 5.24
+          6.02 3.66 9 4.24 12 7.2c3-2.96 5.98-3.54 8.24-1.96 2.56 1.78 2.9 5.18 1.19 7.7
+          C18.716 16.65 12 21 12 21z"/>
+      </svg>
+      <span>Saved</span>
+      <span id="nav-wishlist-count" class="nav-wishlist-count">0</span>
+    </button>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1 class="hero-heading">Gear built for the long study session.</h1>
+        <p class="hero-sub">
+          A demo storefront — no backend, no accounts. Everything below,
+          including your wishlists, runs entirely in this browser tab.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong id="hero-stat-products">0</strong>
+          <span>products</span>
+        </div>
+        <div class="hero-stat">
+          <strong id="hero-stat-saved">0</strong>
+          <span>items saved</span>
+        </div>
+        <div class="hero-stat">
+          <strong id="hero-stat-wishlists">0</strong>
+          <span>wishlists</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ============================================================
+         Wishlist panel: browse "All products" or one specific
+         wishlist, create wishlists, merge two into a de-duplicated
+         third.
+         ============================================================ -->
+    <aside class="wishlist-panel" aria-label="Wishlists">
+      <div>
+        <h2 class="panel-heading">Browse</h2>
+        <button
+          type="button"
+          id="all-products-tab"
+          class="wl-tab wl-tab-all is-active"
+          data-action="view-all"
+        >
+          <span class="wl-tab-select">
+            <span class="wl-tab-name">All products</span>
+          </span>
+        </button>
+      </div>
+
+      <div>
+        <h2 class="panel-heading">Your wishlists</h2>
+        <div id="wishlist-tabs" role="list"></div>
+      </div>
+
+      <form id="new-wishlist-form">
+        <label for="new-wishlist-input" class="visually-hidden">New wishlist name</label>
+        <input
+          id="new-wishlist-input"
+          type="text"
+          placeholder="New wishlist name…"
+          maxlength="60"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+
+      <div class="merge-panel">
+        <h2 class="panel-heading">Merge two wishlists</h2>
+        <div class="merge-row">
+          <select id="merge-select-a" aria-label="First wishlist to merge"></select>
+          <span class="merge-glyph">+</span>
+          <select id="merge-select-b" aria-label="Second wishlist to merge"></select>
+        </div>
+        <button id="merge-btn" type="button" class="btn btn-ghost">Merge into new wishlist</button>
+        <p class="merge-hint">Creates a new wishlist with items from both, duplicates removed. Originals stay untouched.</p>
+      </div>
+    </aside>
+
+    <!-- ============================================================
+         Product catalog / wishlist contents
+         ============================================================ -->
+    <main>
+      <div class="content-bar">
+        <h2 id="view-title">All products</h2>
+        <div id="category-filter" class="category-filter" role="tablist" aria-label="Filter by category"></div>
+      </div>
+      <section id="product-grid" aria-label="Products"></section>
+    </main>
+
+  </div>
+
+  <!-- ============================================================
+       Save-to-wishlist picker — shown on the 2nd+ distinct item
+       being saved, so the person can choose which wishlist it
+       goes to instead of it silently going everywhere.
+       ============================================================ -->
+  <div id="picker-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+      <div class="modal-header">
+        <h2 id="picker-title">Save to wishlist</h2>
+        <button id="picker-close" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="picker-product-name" class="picker-product-name"></p>
+        <div id="picker-list" class="picker-list"></div>
+        <form id="picker-new-form" class="picker-new-form">
+          <label for="picker-new-input" class="visually-hidden">New wishlist name</label>
+          <input id="picker-new-input" type="text" placeholder="Or create a new wishlist…" maxlength="60" autocomplete="off" />
+          <button type="submit" class="btn btn-primary">Create &amp; save</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-host" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    Orbit is a static demo — no real payments, no real accounts, no data leaves this browser tab.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
